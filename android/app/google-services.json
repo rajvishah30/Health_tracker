@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "267913576407",
+    "project_id": "health-tracker-app-ba313",
+    "storage_bucket": "health-tracker-app-ba313.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:267913576407:android:102b6650d7b19ad6acd592",
+        "android_client_info": {
+          "package_name": "com.example.health_tracker_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRbXKGgJP25Q2H5sPJzX9DVJ4S-MzJD8g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flutter Health Tracker - Viva Question Bank</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 36px; color: #1f2937; }
+    h1 { color: #0f172a; margin-bottom: 4px; }
+    h2 { color: #1d4ed8; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-top: 26px; }
+    p.sub { color: #475569; margin-top: 0; }
+    ol { margin-top: 8px; }
+    li { margin: 6px 0; line-height: 1.35; }
+    .qa { margin-left: 8px; color: #0f766e; }
+  </style>
+</head>
+<body>
+  <h1>Flutter Health Tracker App</h1>
+  <p class="sub">Comprehensive Viva Question Bank (with short model answers)</p>
+
+  <h2>1. Project Overview</h2>
+  <ol>
+    <li>What problem does your app solve?<div class="qa">It helps users track water intake, steps, and meals daily in one place.</div></li>
+    <li>Who is the target user of this app?<div class="qa">Students, working professionals, and anyone who wants basic daily health monitoring.</div></li>
+    <li>What are the core modules in your app?<div class="qa">Dashboard, Water Tracker, Steps Tracker, Meals Tracker, and History.</div></li>
+    <li>Why did you choose Flutter for this project?<div class="qa">Single codebase, fast UI development, and easy cross-platform deployment.</div></li>
+    <li>Why did you choose Firebase Firestore as backend?<div class="qa">Real-time sync, no server management, scalable document database, simple integration.</div></li>
+  </ol>
+
+  <h2>2. Architecture and Flow</h2>
+  <ol>
+    <li>Explain your app architecture.<div class="qa">UI pages call FirestoreService methods; model class parses Firestore data; pages are connected with BottomNavigationBar.</div></li>
+    <li>Where is backend logic placed?<div class="qa">In FirestoreService inside lib/services/firestore_service.dart.</div></li>
+    <li>Where is data structure defined?<div class="qa">In HealthData model inside lib/models/health_data.dart.</div></li>
+    <li>How is navigation handled?<div class="qa">Using an IndexedStack and BottomNavigationBar in main.dart.</div></li>
+    <li>Why use IndexedStack instead of rebuilding page every tab switch?<div class="qa">It preserves state of each tab and avoids unnecessary reloads.</div></li>
+  </ol>
+
+  <h2>3. Firebase Integration</h2>
+  <ol>
+    <li>How did you connect Flutter with Firebase?<div class="qa">Added firebase_core and cloud_firestore packages, configured google-services.json, initialized Firebase in main().</div></li>
+    <li>Where is Firebase initialized?<div class="qa">In main.dart before runApp, using WidgetsFlutterBinding.ensureInitialized and Firebase.initializeApp.</div></li>
+    <li>What is your Firestore collection name?<div class="qa">health_data.</div></li>
+    <li>What is your document ID strategy?<div class="qa">Date-based ID format YYYY-MM-DD.</div></li>
+    <li>Why date-based document IDs?<div class="qa">Simple retrieval for daily tracking and easy timeline history.</div></li>
+    <li>What fields are stored for each day?<div class="qa">waterLiters, waterGoalLiters, waterLogs, steps, meal booleans, meal notes, and meal timestamps.</div></li>
+    <li>How do you avoid overwriting whole document on every update?<div class="qa">Using SetOptions(merge: true).</div></li>
+    <li>How do you parse Firestore data safely?<div class="qa">Using defaults and null checks in factory constructors.</div></li>
+  </ol>
+
+  <h2>4. Water Tracker</h2>
+  <ol>
+    <li>What improvements did you make in water tracking?<div class="qa">User-defined goal, preset glass sizes, custom ml input, timestamped water logs, and daily water history.</div></li>
+    <li>Why did you move from glasses to liters/ml?<div class="qa">Liters/ml are more precise and user-friendly for real usage.</div></li>
+    <li>How do you convert ml to liters?<div class="qa">liters = ml / 1000.</div></li>
+    <li>How do you store every water intake event?<div class="qa">In waterLogs array with ml and ISO timestamp.</div></li>
+    <li>How does user set daily water goal?<div class="qa">Dialog input in liters, saved to waterGoalLiters in Firestore.</div></li>
+  </ol>
+
+  <h2>5. Steps Tracker</h2>
+  <ol>
+    <li>How are steps captured in your app?<div class="qa">Using device pedometer stream, not manual input.</div></li>
+    <li>Which package is used for step sensor?<div class="qa">pedometer package.</div></li>
+    <li>How do you handle permissions?<div class="qa">Requested activity recognition permission through permission_handler.</div></li>
+    <li>Why do you sync sensor steps to Firestore?<div class="qa">To persist daily value and use it across dashboard/history/streaks.</div></li>
+    <li>What is stepsBase and why used?<div class="qa">It normalizes cumulative sensor values to daily tracked values.</div></li>
+  </ol>
+
+  <h2>6. Meals Tracker</h2>
+  <ol>
+    <li>What is tracked for meals?<div class="qa">Breakfast/lunch/dinner completion, what user ate, and time of meal completion.</div></li>
+    <li>How is meal note saved?<div class="qa">Text entered and saved to fields like breakfastNote, lunchNote, dinnerNote.</div></li>
+    <li>How is meal time recorded?<div class="qa">When meal is marked complete, corresponding timestamp is saved.</div></li>
+    <li>Why store both meal boolean and note?<div class="qa">Boolean gives completion status; note gives qualitative detail.</div></li>
+  </ol>
+
+  <h2>7. Dashboard and Streaks</h2>
+  <ol>
+    <li>What does dashboard show?<div class="qa">Date, daily score, insights, streaks, and summary cards.</div></li>
+    <li>How do you compute daily score?<div class="qa">Average of water progress percent, steps progress percent, and meals progress percent.</div></li>
+    <li>How are streaks calculated?<div class="qa">Consecutive days from today where each condition is satisfied.</div></li>
+    <li>What streaks are shown?<div class="qa">Water streak, steps streak, and meals streak.</div></li>
+  </ol>
+
+  <h2>8. History Page</h2>
+  <ol>
+    <li>What is the purpose of History page?<div class="qa">To show date-wise historical records for water, steps, and meals.</div></li>
+    <li>What details are shown per day?<div class="qa">Water total/goal, steps, meal status+time+notes, and water log entries with timestamps.</div></li>
+    <li>How do you avoid non-date docs in history?<div class="qa">Filter document IDs and only parse valid date-form IDs.</div></li>
+  </ol>
+
+  <h2>9. UI/UX and Design</h2>
+  <ol>
+    <li>What design theme did you follow?<div class="qa">White base with colorful accent-based semantic sections.</div></li>
+    <li>How do you keep colors consistent?<div class="qa">Centralized constants in app_colors.dart.</div></li>
+    <li>What makes this UI professional?<div class="qa">Consistent spacing, semantic cards, clear typography hierarchy, and section-specific actions.</div></li>
+    <li>How is accessibility considered?<div class="qa">Readable contrast, clear labels, larger touch targets for main actions.</div></li>
+  </ol>
+
+  <h2>10. Error Handling and Edge Cases</h2>
+  <ol>
+    <li>What if user denies activity permission?<div class="qa">Steps page shows status message and avoids sensor sync calls.</div></li>
+    <li>How do you prevent invalid water goal input?<div class="qa">Validate parsed value and require positive number.</div></li>
+    <li>How do you avoid negative water totals?<div class="qa">Values are clamped to non-negative ranges before saving.</div></li>
+    <li>What if Firestore data is missing fields?<div class="qa">Model provides fallback default values.</div></li>
+  </ol>
+
+  <h2>11. Database and Security Viva</h2>
+  <ol>
+    <li>What Firestore mode did you start with?<div class="qa">Test mode for development.</div></li>
+    <li>What should be done before production?<div class="qa">Apply strict security rules and authentication-based access control.</div></li>
+    <li>How would you secure per-user data next?<div class="qa">Use Firebase Auth and store data under users/{uid}/health_data/{date}.</div></li>
+  </ol>
+
+  <h2>12. Testing and Validation</h2>
+  <ol>
+    <li>How did you validate code quality?<div class="qa">Using flutter analyze and runtime checks on emulator.</div></li>
+    <li>How did you validate Firestore writes?<div class="qa">By checking live documents and fields in Firebase Console.</div></li>
+    <li>How did you validate sensor-based steps?<div class="qa">Permission flow + stream updates + Firestore synced step values.</div></li>
+  </ol>
+
+  <h2>13. Performance and Scalability</h2>
+  <ol>
+    <li>Why is Firestore suitable for this project size?<div class="qa">Low setup overhead, real-time updates, and scalable document-based model.</div></li>
+    <li>How can this app scale to many users?<div class="qa">User-based document paths, indexed queries, and paginated history fetches.</div></li>
+    <li>How can history performance be improved further?<div class="qa">Add date-range filters and pagination.</div></li>
+  </ol>
+
+  <h2>14. Future Enhancements (Common Viva Question)</h2>
+  <ol>
+    <li>What would you add next?<div class="qa">Authentication, notifications, weekly analytics charts, and exportable PDF reports.</div></li>
+    <li>How would you make this medically useful?<div class="qa">Add reminders, adherence trends, and optional integration with wearable APIs.</div></li>
+    <li>How would you improve usability further?<div class="qa">Voice input for meal notes, one-tap templates, and adaptive goals.</div></li>
+  </ol>
+
+  <h2>15. Deep Technical Questions (Examiner Favorites)</h2>
+  <ol>
+    <li>Difference between StatelessWidget and StatefulWidget in your app.</li>
+    <li>Why use StreamBuilder for Firestore data?</li>
+    <li>Why merge writes instead of full replace?</li>
+    <li>How do you normalize step sensor cumulative counts?</li>
+    <li>What happens if app is offline during writes?</li>
+    <li>How does Flutter hot reload differ from hot restart?</li>
+    <li>How do you structure reusable UI components?</li>
+    <li>Why did you keep theme constants in separate file?</li>
+    <li>How do you calculate progress percentages safely?</li>
+    <li>How can you prevent race conditions on concurrent updates?</li>
+  </ol>
+
+  <h2>16. One-Line Viva Summary (Memorize)</h2>
+  <p>
+    This project is a Flutter-Firebase daily health tracker that records water in customizable ml/liters with timestamps,
+    captures sensor-based steps, tracks meal completion with notes and times, computes dashboard score and streaks,
+    and stores complete date-wise history in Firestore using a clean modular architecture.
+  </p>
+</body>
+</html>
